@@ -293,6 +293,7 @@ function answer(pick){
     </div>`;
   $("#actions").innerHTML = "";
   $("#bar").style.width = ((S.mi+1)/c.msgs.length*100)+"%";
+  setTimeout(()=>{ const w=document.querySelector("#whyBox .why"); if(w) w.scrollIntoView({block:"center",behavior:"smooth"}); },60);
 }
 
 function next(){
@@ -328,6 +329,7 @@ function pickQ(i){
   $("#qWhy").innerHTML = `<div class="why" style="border-color:${ok?"var(--green)":"var(--red)"}">
     <b>${ok?"صح ✓ +١٠":"الإجابة الصح مضوّية بالأخضر"}</b>${q.why}
     <button class="btn primary" style="margin-top:12px" onclick="nextQ()">${S.qi+1<L.qs.length?"السؤال اللي بعده":"خلّص الفصل"}</button></div>`;
+  setTimeout(()=>{ const w=document.querySelector("#qWhy .why"); if(w) w.scrollIntoView({block:"center",behavior:"smooth"}); },60);
 }
 
 function nextQ(){
