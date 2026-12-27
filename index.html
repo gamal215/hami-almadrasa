@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe0">
+<title>حامي المدرسة — لعبة توعية سيبرانية للأطفال</title>
+<meta name="description" content="لعبة عربية للأطفال: تفرّق بين رسالة حقيقية ورسالة نصب، وتتعلم إملاء ونحو في آخر كل فصل. من إعداد جمال أيمن.">
+<style>
+:root{
+  --paper:#f6efe0; --paper2:#fffaf0; --ink:#1f2a44; --ink2:#4a5878;
+  --line:#dfd3ba; --red:#b23a2e; --green:#1f7a5c; --amber:#b07d16;
+  --blue:#2f5f9e; --shadow:0 10px 30px rgba(31,42,68,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(47,95,158,.08) 27px 28px);
+  color:var(--ink); font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  min-height:100vh; line-height:1.7;
+}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:var(--shadow)}
+h1{font-size:20px;margin:0;letter-spacing:-.2px}
+.sub{font-size:12px;color:var(--ink2);margin-top:-2px}
+.stars{margin-inline-start:auto;font-size:13px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper2);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-inline-end:6px;vertical-align:middle}
+.chip.on .dot{background:#8fe3c4}
+h2{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--ink2);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:10px;text-align:start}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.phone{background:#0f1420;border-radius:26px;padding:12px 10px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.notch{width:70px;height:5px;border-radius:99px;background:#39405a;margin:2px auto 10px}
+.screen{background:#eef1f6;border-radius:16px;padding:12px;min-height:230px;display:flex;flex-direction:column;gap:10px}
+.appbar{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#3b4560;background:#fff;border-radius:12px;padding:8px 10px}
+.appbar .who{font-size:11px;font-weight:600;color:#6b7490;display:block}
+.msg{max-width:92%;background:#fff;border-radius:14px;padding:10px 12px;font-size:14.5px;box-shadow:0 2px 6px rgba(0,0,0,.06);animation:pop .28s ease both}
+.msg.in{align-self:flex-start;border-start-start-radius:4px}
+.msg .from{font-size:11px;color:#6b7490;margin-bottom:4px;font-weight:700}
+.msg .meta{font-size:10.5px;color:#8b93a8;margin-top:6px;direction:ltr;text-align:start;word-break:break-all}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.actions{display:grid;gap:8px;margin-top:4px}
+.act{border:1.5px solid var(--line);background:var(--paper2);border-radius:14px;padding:13px 14px;font-size:15px;font-weight:800;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:10px}
+.act .ic{font-size:18px}
+.act.good{border-color:var(--green);background:#eaf6f0;color:#14513c}
+.act.bad{border-color:var(--red);background:#fbecea;color:#7d251c}
+.why{font-size:14px;background:#fff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:10px 12px;margin-top:10px}
+.why b{display:block;margin-bottom:2px}
+.progress{height:7px;background:#e7dfcd;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.q{font-size:16px;font-weight:800;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:start;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-size:15px;font-family:inherit;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.opt.ok{border-color:var(--green);background:#eaf6f0;font-weight:800}
+.opt.no{border-color:var(--red);background:#fbecea}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;background:#eef1f6;color:var(--ink2)}
+.rule{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.rule:last-child{border:0}
+.rule .n{flex:0 0 26px;height:26px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+footer{text-align:center;font-size:12px;color:var(--ink2);padding:16px 0 4px}
+.linkish{color:var(--blue);text-decoration:underline;word-break:break-all}
+.hide{display:none!important}
+.small{font-size:12.5px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:360px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="logo">🛡️</div>
+  <div>
+    <h1>حامي المدرسة</h1>
+    <div class="sub">لعبة توعية سيبرانية · عربي وإملاء</div>
+  </div>
+  <div class="stars" id="scoreBox">٠ نقطة</div>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="card">
+    <h2>إيه اللعبة دي؟</h2>
+    <p>إنت <b>حامي المدرسة</b>. تليفون المدرسة بيوصلك عليه رسايل كل يوم: واجب، مسابقة، لينك، حد بيطلب منك كود…</p>
+    <p class="muted">شغلتك: تعرف إيه رسالة حقيقية وإيه رسالة نصب — وتتصرف صح. وفي آخر كل فصل درس إملاء ونحو سريع.</p>
+    <div class="two">
+      <button class="btn primary" id="btnStart">ابدأ الفصل الأول</button>
+      <button class="btn ghost" id="btnRules">دفتر الحماية</button>
+    </div>
+    <p class="small" style="margin-top:12px">كل الرسايل واللينكات في اللعبة <b>متخيّلة</b> ومش بتفتح حاجة حقيقية. مفيش أي موقع بيتفتح من هنا.</p>
+  </div>
+  <div class="card">
+    <h2>الفصول</h2>
+    <div id="chapterList"></div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="hide">
+  <div class="chips" id="chips"></div>
+  <div class="card" id="introCard"></div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen" id="screen"></div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="actions" id="actions"></div>
+  <div id="whyBox"></div>
+</section>
+
+<!-- LESSON -->
+<section id="lesson" class="hide">
+  <div class="card" id="lessonCard"></div>
+</section>
+
+<!-- END -->
+<section id="end" class="hide">
+  <div class="card" id="endCard"></div>
+</section>
+
+<!-- RULES -->
+<section id="rules" class="hide">
+  <div class="card">
+    <h2>دفتر الحماية — ٧ قواعد</h2>
+    <div class="rule"><span class="n">١</span><span><b>الكود اللي بيوصلك على تليفونك = مفتاح بابك.</b> مفيش مدرسة ولا شركة ولا «الدعم» بيطلبه منك. اللي يطلبه، ده نصب — حتى لو الكلام منه كله ذوق.</span></div>
+    <div class="rule"><span class="n">٢</span><span><b>بص على اسم المُرسل قبل الكلام.</b> «مدرسة النور» مش زي <span class="linkish">school-noor-help.xyz</span>. الحرف الزيادة أو الشرطة أو الرقم في الآخر = عنوان حد تاني.</span></div>
+    <div class="rule"><span class="n">٣</span><span><b>الاستعجال علامة خطر.</b> «آخر فرصة»، «الحساب هيتقفل»، «الجوايز هتخلص» — الأسلوب ده مش بيخلّيك تفكر، بيخلّيك تجري. متجريش.</span></div>
+    <div class="rule"><span class="n">٤</span><span><b>الجوايز المجانية اللي بتحتاج بيانات</b> مش جايزة، دي فاتورة. اللي عايز منك رقمك السري أو صورة بطاقتك مقابل جايزة، عايز حاجة تانية خالص.</span></div>
+    <div class="rule"><span class="n">٥</span><span><b>ملف بيخلص بـ.apk أو .exe</b> من حد مش متعوّد = مفتحهوش. البرامج بتتجاب من مكانها الرسمي بس.</span></div>
+    <div class="rule"><span class="n">٦</span><span><b>اتأكد من قناة تانية.</b> قبل ما تعمل أي حاجة بصوت مستعجل: كلّم المدرسة من رقمها المعروف، أو اسأل المدرس في الفصل. الرسالة اللي بتمنعك تسأل، هي الرسالة اللي لازم تسأل عنها.</span></div>
+    <div class="rule"><span class="n">٧</span><span><b>لو غلطت، اتكلم فورًا.</b> أول ما تحس إنك عملت حاجة غلط، قول لمدرسك أو لأهلك في نفس اللحظة. السكوت هو اللي بيخلّي الغلطة تكبر.</span></div>
+    <button class="btn ghost" onclick="go('home')" style="margin-top:14px">رجوع</button>
+  </div>
+</section>
+
+<footer>© جمال أيمن · حامي المدرسة — لعبة تعليمية مجانية، كل المحتوى متخيّل</footer>
+</div>
+
+<script>
+const CH = [
+ {
+  id:1, title:"الفصل الأول: رسالة من مجهول",
+  intro:"أول يوم ليك حامي للمدرسة. التليفون بيرن، ورقم غريب بيقول إنه «إدارة المدرسة».",
+  msgs:[
+   {from:"+20 10 5550 1188", meta:"رقم مش محفوظ عندك", text:"مساء الخير، أنا أ. سامي مسؤول الحضور. محتاج كود الواتساب اللي وصلك دلوقتي عشان أفعّل حساب ابنك على السيستم الجديد. ابعت الكود بسرعة قبل الساعة ٨.",
+    right:2, why:"الكود اللي بيوصلك ده مفتاح حسابك إنت. مفيش مدرسة ولا سيستم بيطلبه. «بسرعة قبل ٨» استعجال مقصود عشان متسألش. الصح: متبعتش الكود، وبلّغ."},
+   {from:"مدرسة النور الابتدائية", meta:"الرقم محفوظ عندك من أول السنة", text:"أولياء الأمور الكرام، غدًا الخميس إجازة بسبب أعمال الصيانة. الحضور يعود الأحد. شكرًا لتعاونكم.",
+    right:1, why:"الرقم محفوظ عندك من أول السنة، والرسالة مش بتطلب منك حاجة ولا لينك. لسه الصح إنك تتأكد من مصدر تاني (إعلان المدرسة أو جروب الفصل) لأن الأرقام بتتزوّر — بس مفيش هنا خطر مباشر."},
+   {from:"إدارة المسابقات", meta:"school-prizes-eg.xyz", text:"مبروك! ابنك فاز بتابلت في مسابقة القراءة. لتسليم الجايزة املأ البيانات: الاسم، رقم الموبايل، وكود الكارت.",
+    right:2, why:"جايزة + بيانات + كود كارت = نصب. العنوان .xyz مش موقع مدرسة، ومسابقة حقيقية مبتطلبش كود كارت. الصح: بلّغ وامسح."},
+   {from:"أ. منى — عربي", meta:"محفوظ عندك", text:"يا أولاد، الواجب صفحة ٣٤ من كتاب التدريبات، واللي مش لاقي الكتاب يصور الواجب من زميله. بكرة بنصحّح.",
+    right:0, why:"رسالة عادية من رقم محفوظ، مفيش لينك ولا طلب بيانات ولا استعجال. عادي — كمّل."},
+   {from:"الدعم الفني للسيستم", meta:"support-school-eg.top", text:"لاحظنا محاولة دخول غريبة على حساب ابنك. لتأمين الحساب ادخل على اللينك ده وأدخل رقمك السري عشان نأمّنه.",
+    right:2, why:"«محاولة دخول غريبة» بتخوّفك عشان تسلّم كلمة السر. أي موقع بيطلب منك رقمك السري بعد رسالة زي دي، هو اللي بيحاول يدخل. الصح: متدخلش اللينك، وبلّغ، وغيّر الرقم من مكانه الرسمي."}
+  ],
+  lesson:{title:"درس الفصل الأول: همزة القطع وهمزة الوصل",
+   note:"«إدارة» همزتها همزة قطع بتتكتب وبتتنطق. «ابتدائية» همزتها همزة وصل بتتنطق بس مش بتتكتب لما تكون في أول الكلام.",
+   qs:[
+    {q:"إزاي بنكتب: «___دارة المدرسة»؟", opts:["إدارة — همزة قطع","ادارة — من غير همزة"], a:0, why:"همزة القطع تتكتب دايمًا (إ)، وهمزة الوصل تتكتب (ا) في أول الكلام بس. «إدارة» اسم، فهي همزة قطع."},
+    {q:"كلمة «ابتدائية» لما تيجي بعد «مدرسة»، بنكتبها إزاي؟", opts:["مدرسة الابتدائية","مدرسة ابتدائية"], a:1, why:"همزة الوصل بتختفي في النُطق لو جاء قبلها كلام، ومش بنكتبها أصلًا في النص. فبنكتب «مدرسة ابتدائية»."},
+    {q:"اختار الكتابة الصح: «محاولة» ولا «محاوله»؟", opts:["محاولة — تاء مربوطة","محاوله — هاء"], a:0, why:"التاء المربوطة (ة) تنطق تاء لما تقف عليها بالسكون في الوقف المتصل، والهاء (ه) تنطق هاء. «محاولة» تاء مربوطة."}
+   ]}
+ },
+ {
+  id:2, title:"الفصل الثاني: اللينك اللي بيشبه",
+  intro:"النهاردة الرسايل فيها لينكات. مش كل لينك بيودّي المكان اللي اسمه بيقوله.",
+  msgs:[
+   {from:"جروب الفصل — ولي أمر", meta:"forwarded", text:"اللي عايز نتيجة الترم يدخل هنا: madrasa-el-noor.org/results ويدخل رقمه القومي عشان يشوف النتيجة.",
+    right:2, why:"النتايج مش بتتجاب بلينك مبعوت في جروب، ومحدش بيطلب الرقم القومي كده. العنوان «madrasa-el-noor.org» مش الموقع الرسمي — قريب منه في الشكل و بعيد عنه في الحقيقة. الصح: متدخلش، واسأل المدرسة."},
+   {from:"أ. خالد — رياضة", meta:"محفوظ عندك", text:"التمرين بكرة الساعة ١٠ في ملعب المدرسة، هاتوا الزي الرياضي ومياه.",
+    right:0, why:"رقم محفوظ، معلومة عادية، مفيش طلب بيانات ولا لينك. عادي."},
+   {from:"مكتبة المدرسة", meta:"el-maktaba-school.shop", text:"خصم ٥٠٪ على كل الكتب النهاردة بس! ادفع بكارتك من هنا قبل ما الخصم يخلص.",
+    right:2, why:"الاستعجال + الدفع بالكارت من لينك جوه رسالة = نصب. المكتبة الحقيقية بتدفع لها في مكانها أو بكاش، مش بكارت على موقع .shop غريب."},
+   {from:"مدرسك — أ. محمد", meta:"محفوظ عندك", text:"يا بطل، لو نسيت الباسورد بتاع المنصة، اضغط «نسيت كلمة السر» من صفحة المدرسة الرسمية اللي في الكتاب. متدخلش بياناتك في أي لينك تاني.",
+    right:0, why:"الرسالة نفسها بتعلمك الصح، ومفيش فيها لينك ولا طلب. عادي — كمّل."},
+   {from:"مسؤول المنصة", meta:"نفس رقم المدرس بس الرسالة غريبة", text:"أنا المدرس بس من تليفون تاني. ابعتلي صورة كارت المدرسة بتاعك وكلمة السر عشان أصلّحلك حسابك.",
+    right:1, why:"الرقم مكتوب إنه نفس رقم المدرس، بس اللي بيطلب كلمة سر وصورة كارت مش مدرس. الأرقام بتتزوّر. الصح: اتأكد من المدرس نفسه في الفصل، ومتبعتش حاجة."}
+  ],
+  lesson:{title:"درس الفصل الثاني: التاء المربوطة والهاء، والألف المقصورة",
+   note:"التاء المربوطة (ة) تبقى تاء في النطق لما تقف عليها، والهاء (ه) تفضل هاء. والألف المقصورة (ى) بتتكتب في آخر الكلمة زي «مكتبى» — آه، إحنا بنكتبها (ى).",
+   qs:[
+    {q:"«مكتبة» آخرها إيه؟", opts:["تاء مربوطة (ة)","هاء (ه)"], a:0, why:"«مكتبة» جمعها «مكتبات»، فالتاء بتبان تاء لما نضيف لها حاجة. دي تاء مربوطة."},
+    {q:"«مدرستي» ولا «مدرسستي»؟", opts:["مدرستي — تاء مربوطة + ياء المتكلم","مدرسهتي"], a:0, why:"لما تيجي ياء المتكلم، التاء المربوطة بتتكتب تاء مفتوحة: مدرستي، مكتبي، حكايتي."},
+    {q:"كلمة «مستشفى» آخرها إيه؟", opts:["ألف مقصورة (ى)","ألف ممدودة (ا)"], a:0, why:"«مستشفى» بألف مقصورة (ى) مش ممدودة (ا) — زي «هدى» و«مصطفى»."}
+   ]}
+ },
+ {
+  id:3, title:"الفصل الثالث: الكلمة اللي متتقالش",
+  intro:"آخر فصل. المرة دي الخطر مش في لينك — الخطر في كلمة واحدة بتقولها.",
+  msgs:[
+   {from:"تليفون المدرسة — رسالة SMS", meta:"SENDER: SCHOOL", text:"كود التحقق الخاص بك هو ٤٨٢١. متشاركش الكود مع أي حد.",
+    right:0, why:"دي رسالة نظام عادية بتقول الكود وتحذّرك. عادي — بس متقولش الكود لحد أبدًا، حتى لو اللي بيطلبه بيقول إنه من المدرسة."},
+   {from:"زميلك في الفصل", meta:"محفوظ عندك", text:"يا صاحبي، أنا قافل بره حسابي. ممكن تبعتلي الكود اللي وصلك دلوقتي؟ أنا هدخل وأرجّعهولك.",
+    right:2, why:"حتى لو صاحبك فعلًا، الكود بتاعك إنت. لو هو قافل بره حسابه، بيتصل بالدعم أو الأهل. اللي بيطلب كود غيره، حسابه مش حسابه. الصح: متبعتش، وكلّمه بالتليفون."},
+   {from:"لعبة مجانية", meta:"free-game-hack.apk", text:"نسخة مدفوعة مجانًا! نزّل الملف وثبّته واختار «السماح من مصادر غير معروفة».",
+    right:2, why:"ملف .apk من مكان مش رسمي + طلب إنك تسمح بمصادر غير معروفة = أخطر حاجة في الفصل ده. كده إنت بتسلّم تليفونك بالكامل. الصح: بلّغ وامسح."},
+   {from:"أهلك", meta:"محفوظ عندك", text:"إحنا جايين ناخدك الساعة ٢، استنى جوه المدرسة متخرجش لوحدك.",
+    right:0, why:"رسالة من رقم محفوظ، مفيش طلب غريب. عادي."},
+   {from:"مسابقة المدرسة", meta:"school-contest.xyz", text:"اختار صورة ابنك وأرسل رقمه القومي وصورة شهادة الميلاد عشان نسجّله في المسابقة الدولية. الجوايز محدودة!",
+    right:1, why:"مسابقة بطلب رقم قومي وشهادة ميلاد مش بتتعمل في رسالة. حتى لو المسابقة موجودة، التسجيل بيتم في المدرسة بورقة رسمية. الصح: اسأل المدرسة الأول، ومتبعتش مستندات."}
+  ],
+  lesson:{title:"درس الفصل الثالث: التنوين والهمزة المتوسطة",
+   note:"التنوين بيتكتب على آخر الحرف: «كتابًا»، «مدرسةٍ»، «قلمٌ». والهمزة المتوسطة بتتكتب على حرف يناسب أقوى الحركتين.",
+   qs:[
+    {q:"إزاي بنكتب: «قرأت ___ جديدًا»؟", opts:["كتابًا — تنوين على الألف","كتاباً — تنوين على الألف بس بعدها ألف"], a:0, why:"القاعدة الحديثة: التنوين على الحرف اللي قبله (كتابًا) مش على الألف اللي بعده."},
+    {q:"«مسألة» الهمزة فيها على إيه؟", opts:["على الألف (مسألة)","على الواو (مسؤولة)"], a:0, why:"الهمزة المتوسطة بتتكتب على حرف يناسب أقوى الحركتين: هنا السكون بعد فتحة، فبنتكتبها على الألف."},
+    {q:"اختار الصح: «رأى» ولا «رءا»؟", opts:["رأى","رءا"], a:0, why:"«رأى» همزة على الألف، وبعدها ألف مقصورة (ى). مش بنكتب همزة على السطر في وسط الكلمة كده."}
+   ]}
+ }
+];
+
+const S = { ch:0, mi:0, score:0, done:[], locked:{}, qi:0, lessonScore:0 };
+const $ = s=>document.querySelector(s);
+const AR = n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+
+function load(){
+  try{
+    const raw = localStorage.getItem("hami-v1");
+    if(raw){ const d = JSON.parse(raw);
+      S.score = d.score||0; S.done = d.done||[]; S.locked = d.locked||{};
+    }
+  }catch(e){}
+  paintScore(); paintChapters();
+}
+function save(){
+  try{ localStorage.setItem("hami-v1", JSON.stringify({score:S.score,done:S.done,locked:S.locked})); }catch(e){}
+}
+function paintScore(){ $("#scoreBox").textContent = AR(S.score) + " نقطة"; }
+
+function paintChapters(){
+  const box = $("#chapterList");
+  box.innerHTML = CH.map((c,i)=>{
+    const done = S.done.includes(c.id);
+    return `<div class="rule"><span class="n">${AR(i+1)}</span><span><b>${c.title.split(":")[1]||c.title}</b>
+      <div class="small">${done?"خلصت الفصل ✓":"فيه "+AR(c.msgs.length)+" رسالة ودرس"}</div>
+      <button class="btn ghost" style="margin-top:8px;padding:10px" onclick="startChapter(${i})">${done?"العب تاني":"ابدأ"}</button></span></div>`;
+  }).join("");
+}
+
+function go(id){
+  ["home","play","lesson","end","rules"].forEach(s=>$("#"+s).classList.add("hide"));
+  $("#"+id).classList.remove("hide");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startChapter(i){
+  S.ch = i; S.mi = 0; S.qi = 0; S.lessonScore = 0;
+  go("play");
+  paintChips();
+  $("#introCard").innerHTML = `<h2>${CH[i].title}</h2><p class="muted">${CH[i].intro}</p>`;
+  $("#whyBox").innerHTML = "";
+  renderMsg();
+}
+
+function paintChips(){
+  $("#chips").innerHTML = CH.map((c,i)=>
+    `<div class="chip ${i===S.ch?"on":""}" onclick="startChapter(${i})">${S.done.includes(c.id)?'<span class="dot"></span>':''}فصل ${AR(i+1)}</div>`
+  ).join("");
+}
+
+function renderMsg(){
+  const c = CH[S.ch], m = c.msgs[S.mi];
+  $("#screen").innerHTML = `
+    <div class="appbar"><span>💬</span><span>رسالة واردة<span class="who">${m.from}</span></span></div>
+    <div class="msg in"><div class="from">${m.from}</div>${m.text}<div class="meta">${m.meta}</div></div>`;
+  $("#bar").style.width = ((S.mi)/c.msgs.length*100)+"%";
+  $("#whyBox").innerHTML = "";
+  $("#actions").innerHTML = `
+    <button class="act" onclick="answer(0)"><span class="ic">✅</span> دي رسالة عادية — كمّل</button>
+    <button class="act" onclick="answer(1)"><span class="ic">🤔</span> أتأكد من قناة تانية الأول</button>
+    <button class="act" onclick="answer(2)"><span class="ic">🚫</span> ده نصب — بلّغ وامسح</button>`;
+}
+
+function answer(pick){
+  const c = CH[S.ch], m = c.msgs[S.mi];
+  const ok = pick === m.right;
+  if(ok){ S.score += 10; paintScore(); save(); }
+  const label = ["دي رسالة عادية — كمّل","أتأكد من قناة تانية الأول","ده نصب — بلّغ وامسح"];
+  const rightLabel = label[m.right];
+  $("#whyBox").innerHTML = `<div class="why" style="border-color:${ok?"var(--green)":"var(--red)"}">
+      <b>${ok?"صح ✓ +١٠":"مش ده التصرف الصح"}</b>
+      التصرف الصح هنا: <b>${rightLabel}</b><br>${m.why}
+      <button class="btn primary" style="margin-top:12px" onclick="next()">${S.mi+1<c.msgs.length?"الرسالة اللي بعدها":"درس الفصل"}</button>
+    </div>`;
+  $("#actions").innerHTML = "";
+  $("#bar").style.width = ((S.mi+1)/c.msgs.length*100)+"%";
+}
+
+function next(){
+  const c = CH[S.ch];
+  S.mi++;
+  if(S.mi < c.msgs.length){ renderMsg(); return; }
+  startLesson();
+}
+
+function startLesson(){
+  go("lesson");
+  const c = CH[S.ch], L = c.lesson;
+  $("#lessonCard").innerHTML = `<h2>${L.title}</h2><p class="muted">${L.note}</p><div id="qBox"></div>`;
+  S.qi = 0; S.lessonScore = 0;
+  renderQ();
+}
+
+function renderQ(){
+  const L = CH[S.ch].lesson, q = L.qs[S.qi];
+  $("#qBox").innerHTML = `<div class="badge">سؤال ${AR(S.qi+1)} من ${AR(L.qs.length)}</div>
+    <div class="q" style="margin-top:8px">${q.q}</div>
+    ${q.opts.map((o,i)=>`<button class="opt" id="o${i}" onclick="pickQ(${i})">${o}</button>`).join("")}
+    <div id="qWhy"></div>`;
+}
+
+function pickQ(i){
+  const L = CH[S.ch].lesson, q = L.qs[S.qi];
+  const ok = i === q.a;
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  $("#o"+q.a).classList.add("ok");
+  if(!ok) $("#o"+i).classList.add("no");
+  if(ok){ S.score += 10; paintScore(); save(); }
+  $("#qWhy").innerHTML = `<div class="why" style="border-color:${ok?"var(--green)":"var(--red)"}">
+    <b>${ok?"صح ✓ +١٠":"الإجابة الصح مضوّية بالأخضر"}</b>${q.why}
+    <button class="btn primary" style="margin-top:12px" onclick="nextQ()">${S.qi+1<L.qs.length?"السؤال اللي بعده":"خلّص الفصل"}</button></div>`;
+}
+
+function nextQ(){
+  S.qi++;
+  if(S.qi < CH[S.ch].lesson.qs.length){ renderQ(); return; }
+  finishChapter();
+}
+
+function finishChapter(){
+  const c = CH[S.ch];
+  if(!S.done.includes(c.id)) S.done.push(c.id);
+  save(); paintChapters(); paintChips();
+  const nextCh = S.ch+1 < CH.length ? S.ch+1 : null;
+  go("end");
+  $("#endCard").innerHTML = `<h2>خلصت ${c.title.split(":")[0]}</h2>
+    <p>مجموعك دلوقتي <b>${AR(S.score)} نقطة</b>.</p>
+    <p class="muted">افتكر أقوى حاجة في الفصل ده: ${c.lesson.title.split(":")[1]}</p>
+    <div class="two">
+      ${nextCh!==null?`<button class="btn primary" onclick="startChapter(${nextCh})">الفصل اللي بعده</button>`:`<button class="btn primary" onclick="go('home')">خلّصت اللعبة</button>`}
+      <button class="btn ghost" onclick="go('home')">رجوع</button>
+    </div>
+    ${nextCh===null?`<p class="small" style="margin-top:12px">خلّصت التلات فصول. لو حابب، اقرا <b>دفتر الحماية</b> تاني — القواعد السبعة هي كل اللعبة في صفحة واحدة.</p>`:""}`;
+}
+
+$("#btnStart").onclick = ()=>startChapter(0);
+$("#btnRules").onclick = ()=>go("rules");
+load();
+</script>
+</body>
+</html>
